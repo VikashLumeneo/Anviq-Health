@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ANVIQ DESIGN SYSTEM v1 — TOKENS
+   Tailwind colours (tailwind.config.cjs) read these variables, so the
+   per-product theme on <body data-product="…"> re-colours every page.
+   ============================================================ */
+:root {
+  --ds-rose: #be404b; /* Hero primary */
+  --ds-teal: #24a7b0; /* shared secondary · Scribe primary */
+  --ds-orange: #ed804c; /* Rx primary */
+  --ds-orchid: #cc68a9; /* Radiologist primary */
+}
+
+/* Only the primary changes per product. Secondary stays Teal,
+   except on Scribe (Teal primary → Rose Red secondary). */
+body[data-product='hero'] { --color-action-primary: var(--ds-rose); --color-accent-secondary: var(--ds-teal); }
+body[data-product='product-b'] { --color-action-primary: var(--ds-orange); --color-accent-secondary: var(--ds-teal); } /* Rx */
+body[data-product='product-c'] { --color-action-primary: var(--ds-orchid); --color-accent-secondary: var(--ds-teal); } /* Radiologist */
+body[data-product='product-d'] { --color-action-primary: var(--ds-teal); --color-accent-secondary: var(--ds-rose); } /* Scribe */
+
+/* Derived tokens, recomputed for whichever product is active */
+body[data-product] {
+  --color-action-primary-soft: color-mix(in srgb, var(--color-action-primary) 12%, #fff);
+  --color-action-primary-hover: color-mix(in srgb, var(--color-action-primary) 88%, #000);
+  --color-action-primary-text: color-mix(in srgb, var(--color-action-primary) 82%, #000); /* AA on white */
+  --color-on-dark-accent: color-mix(in srgb, var(--color-action-primary) 55%, #fff); /* accent on Onyx */
+  --bg-surface-2: color-mix(in srgb, var(--color-action-primary) 6%, #fff);
+
+  --color-accent-secondary-soft: color-mix(in srgb, var(--color-accent-secondary) 14%, #fff);
+  --color-accent-secondary-text: color-mix(in srgb, var(--color-accent-secondary) 72%, #000); /* AA on white */
+  --color-accent-secondary-on-dark: color-mix(in srgb, var(--color-accent-secondary) 70%, #fff);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+  body {
+    @apply bg-white font-sans text-ink;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.25;
+  }
+}
