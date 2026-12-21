@@ -3,9 +3,7 @@ import HowItWorks from '../components/product/HowItWorks';
 import TrustStrip from '../components/product/TrustStrip';
 import { ScribeMock } from '../components/product/mocks';
 import { DocVisual, RecordVisual, SendVisual } from '../components/product/StepVisuals';
-import Section from '../components/ui/Section';
-import SectionHeader from '../components/ui/SectionHeader';
-import InfoCard from '../components/ui/InfoCard';
+import CardGridSection from '../components/ui/CardGridSection';
 import Button from '../components/ui/Button';
 import CtaBanner, { CtaButton, CtaSecondaryButton } from '../components/ui/CtaBanner';
 import { openSignupTab } from '../lib/constants';
@@ -52,12 +50,7 @@ export default function Scribe() {
         visual={<ScribeMock />}
       />
 
-      <Section>
-        <SectionHeader title="You're already doing the hard part." titleClassName="min-769:whitespace-nowrap" />
-        <div className="grid grid-cols-3 gap-7 max-768:grid-cols-1">
-          {SCRIBE_INTRO.map((c) => <InfoCard key={c.title} {...c} />)}
-        </div>
-      </Section>
+      <CardGridSection title="You're already doing the hard part." titleClassName="min-769:whitespace-nowrap" cards={SCRIBE_INTRO} />
 
       <HowItWorks
         title="How ANVIQ Scribe works"
@@ -65,12 +58,7 @@ export default function Scribe() {
         steps={STEPS}
       />
 
-      <Section>
-        <SectionHeader title="What Changes When You Record Every Visit" />
-        <div className="grid grid-cols-3 gap-7 max-768:grid-cols-1">
-          {SCRIBE_FEATURES.map((c) => <InfoCard key={c.title} {...c} />)}
-        </div>
-      </Section>
+      <CardGridSection title="What Changes When You Record Every Visit" cards={SCRIBE_FEATURES} />
 
       <TrustStrip
         title="For Clinic Owners & Administrators"

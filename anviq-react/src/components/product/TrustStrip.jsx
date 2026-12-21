@@ -1,5 +1,7 @@
+import { useIsMobile } from '../../hooks/useIsMobile';
+import MobileTrustStrip from '../mobile/MobileTrustStrip';
 /** Dark strip with a big statement, a paragraph and chips (Scribe, Rx …) */
-export default function TrustStrip({ title, heading, text, chips }) {
+function DesktopTrustStrip({ title, heading, text, chips }) {
   return (
     <section className="relative overflow-hidden border-y border-white/[.08] bg-onyx px-6 py-[70px] max-768:px-5 max-768:py-[55px] after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(120deg,transparent_0%,rgba(255,255,255,.04)_30%,transparent_31%)] after:content-['']">
       <div className="relative z-[2] m-auto text-center">
@@ -19,4 +21,10 @@ export default function TrustStrip({ title, heading, text, chips }) {
       </div>
     </section>
   );
+}
+
+/** Phones get MobileTrustStrip; tablets and desktops get the layout above */
+export default function TrustStrip(props) {
+  const isMobile = useIsMobile();
+  return isMobile ? <MobileTrustStrip {...props} /> : <DesktopTrustStrip {...props} />;
 }

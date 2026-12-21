@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import Container from '../ui/Container';
 import { GlanceCard, GlanceGrid, LegalHero } from './PageIntro';
 import { cn } from '../../lib/cn';
+import { useIsMobile } from '../../hooks/useIsMobile';
+import MobileLegalPage from './mobile/MobileLegalPage';
 
 /** Highlights the contents link of the section currently on screen */
 function useActiveSection(ids) {
@@ -80,6 +82,8 @@ function Block({ section, index }) {
 
 /** Privacy Policy / Terms page: hero, "at a glance" cards, sticky contents + numbered sections */
 export default function LegalPage({ content }) {
+  const isMobile = useIsMobile();
+  if (isMobile) return <MobileLegalPage content={content} />;
   return (
     <>
       <LegalHero {...content.hero} />

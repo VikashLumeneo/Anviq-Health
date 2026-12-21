@@ -5,12 +5,12 @@ import { MODALITIES } from '../../data/radiology';
 import { cn } from '../../lib/cn';
 import { useReveal } from '../../hooks/useReveal';
 
-const STATUS = {
+export const STATUS = {
   available: { label: 'Available', className: 'border-primary bg-primary-soft text-primary' },
   new: { label: 'New', className: 'border-primary-on-dark/40 bg-primary-on-dark/[.18] text-primary-on-dark' },
 };
 
-function ModalityCard({ status, title, text }) {
+export function ModalityCard({ status, title, text }) {
   const [ref, revealClass] = useReveal();
   return (
     <div

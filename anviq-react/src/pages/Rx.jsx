@@ -4,12 +4,13 @@ import TrustStrip from '../components/product/TrustStrip';
 import { RxMock } from '../components/product/mocks';
 import { DocVisual, SendVisual, TalkVisual } from '../components/product/StepVisuals';
 import Section from '../components/ui/Section';
-import SectionHeader from '../components/ui/SectionHeader';
-import InfoCard from '../components/ui/InfoCard';
+import CardGridSection from '../components/ui/CardGridSection';
 import Button from '../components/ui/Button';
 import CtaBanner from '../components/ui/CtaBanner';
 import { openSignupTab } from '../lib/constants';
 import { RX_FEATURES, RX_POINTS } from '../data/rx';
+import { MobileSection } from '../components/mobile/MobileSection';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 const STEPS = [
   {
@@ -38,7 +39,51 @@ const STEPS = [
   },
 ];
 
+const INTRO_TITLE = 'Your expertise is what the patient came for. Everything else should take care of itself.';
+
+function Intro() {
+  return (
+    <Section>
+      <div className="grid grid-cols-[1.1fr_.9fr] items-center gap-[60px] max-992:grid-cols-1 max-992:gap-10">
+        <div className="max-992:order-2">
+          <h2 className="text-heading-1">{INTRO_TITLE}</h2>
+          <div className="mt-8 flex flex-col gap-6">
+            {RX_POINTS.map((p) => (
+              <div key={p} className="flex items-start gap-4">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white">✓</span>
+                <p className="text-base leading-[1.8] text-muted">{p}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="relative flex items-center justify-center max-1024:max-w-[520px] max-992:order-1 max-992:m-auto">
+          <img src="/assets/ANVIQ Rx graphic teal.svg" alt="ANVIQ Rx" className="h-auto w-full" />
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/** Phone version: smaller title, compact checklist, graphic below */
+function MobileIntro() {
+  return (
+    <MobileSection>
+      <h2 className="text-[1.6rem] font-extrabold leading-[1.22] text-ink">{INTRO_TITLE}</h2>
+      <div className="mt-6 flex flex-col gap-4">
+        {RX_POINTS.map((p) => (
+          <div key={p} className="flex items-start gap-3">
+            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-[.75rem] font-bold text-white">✓</span>
+            <p className="text-[.92rem] leading-[1.65] text-muted">{p}</p>
+          </div>
+        ))}
+      </div>
+      <img src="/assets/ANVIQ Rx graphic teal.svg" alt="ANVIQ Rx" className="mt-8 h-auto w-full" />
+    </MobileSection>
+  );
+}
+
 export default function Rx() {
+  const isMobile = useIsMobile();
   return (
     <>
       <ProductHero
@@ -50,26 +95,7 @@ export default function Rx() {
         visual={<RxMock />}
       />
 
-      <Section>
-        <div className="grid grid-cols-[1.1fr_.9fr] items-center gap-[60px] max-992:grid-cols-1 max-992:gap-10">
-          <div className="max-992:order-2">
-            <h2 className="text-heading-1">
-              Your expertise is what the patient came for. Everything else should take care of itself.
-            </h2>
-            <div className="mt-8 flex flex-col gap-6">
-              {RX_POINTS.map((p) => (
-                <div key={p} className="flex items-start gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white">✓</span>
-                  <p className="text-base leading-[1.8] text-muted">{p}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="relative flex items-center justify-center max-1024:max-w-[520px] max-992:order-1 max-992:m-auto">
-            <img src="/assets/ANVIQ Rx graphic teal.svg" alt="ANVIQ Rx" className="h-auto w-full" />
-          </div>
-        </div>
-      </Section>
+      {isMobile ? <MobileIntro /> : <Intro />}
 
       <HowItWorks
         title="How ANVIQ Rx works"
@@ -77,12 +103,7 @@ export default function Rx() {
         steps={STEPS}
       />
 
-      <Section>
-        <SectionHeader title="What's Inside Every ANVIQ Rx Document" />
-        <div className="grid grid-cols-3 gap-7 max-768:grid-cols-1">
-          {RX_FEATURES.map((c) => <InfoCard key={c.title} {...c} />)}
-        </div>
-      </Section>
+      <CardGridSection title="What's Inside Every ANVIQ Rx Document" cards={RX_FEATURES} />
 
       <TrustStrip
         title="Built for Indian healthcare. Backed by evidence."

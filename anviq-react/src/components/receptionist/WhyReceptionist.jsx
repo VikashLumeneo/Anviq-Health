@@ -4,7 +4,7 @@ import { useReveal } from '../../hooks/useReveal';
 import { BENEFITS } from '../../data/receptionist';
 import { cn } from '../../lib/cn';
 
-function BenefitCard({ icon, title, text }) {
+export function BenefitCard({ icon, title, text }) {
   const [ref, revealClass] = useReveal();
   return (
     <div
@@ -26,7 +26,7 @@ function BenefitCard({ icon, title, text }) {
   );
 }
 
-function IntroCard() {
+export function IntroCard() {
   const [ref, revealClass] = useReveal();
   return (
     <div

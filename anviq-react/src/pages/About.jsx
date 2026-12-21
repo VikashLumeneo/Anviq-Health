@@ -6,6 +6,8 @@ import TeamSection from '../components/about/TeamSection';
 import { useReveal } from '../hooks/useReveal';
 import { PRINCIPLES, STORY } from '../data/about';
 import { cn } from '../lib/cn';
+import { useIsMobile } from '../hooks/useIsMobile';
+import { MobilePrinciples, MobileStory, MobileTeam } from '../components/about/mobile/MobileAbout';
 
 function PrincipleCard({ title, text }) {
   const [ref, revealClass] = useReveal();
@@ -25,6 +27,7 @@ function PrincipleCard({ title, text }) {
 }
 
 export default function About() {
+  const isMobile = useIsMobile();
   return (
     <>
       <PageHero eyebrow="About Anviq" title="Building the Intelligence Layer for Modern Healthcare">
@@ -33,27 +36,37 @@ export default function About() {
         workflows, and assist healthcare professionals in making informed decisions with confidence.
       </PageHero>
 
-      <Section>
-        <Eyebrow>Our Story</Eyebrow>
-        <h2 className="text-heading-1">
-          ANVIQ exists to make healthcare work better for the clinicians who deliver it &amp; the patients who depend on it.
-        </h2>
-        {STORY.map((p) => (
-          <p key={p.slice(0, 20)} className="mt-[18px] text-body-md text-muted">{p}</p>
-        ))}
-      </Section>
+      {isMobile ? (
+        <>
+          <MobileStory />
+          <MobilePrinciples />
+          <MobileTeam />
+        </>
+      ) : (
+        <>
+          <Section>
+            <Eyebrow>Our Story</Eyebrow>
+            <h2 className="text-heading-1">
+              ANVIQ exists to make healthcare work better for the clinicians who deliver it &amp; the patients who depend on it.
+            </h2>
+            {STORY.map((p) => (
+              <p key={p.slice(0, 20)} className="mt-[18px] text-body-md text-muted">{p}</p>
+            ))}
+          </Section>
 
-      <Section className="bg-onyx py-[100px] max-768:py-[100px]">
-        <div className="mx-auto -mt-[50px] mb-14 max-w-[680px] text-center">
-          <Eyebrow tone="dark" className="px-3.5 py-1.5 text-[.8125rem] font-bold">Our Principles</Eyebrow>
-          <h2 className="text-heading-1 text-white">The values behind every product</h2>
-        </div>
-        <div className="grid grid-cols-3 gap-7 max-768:grid-cols-1">
-          {PRINCIPLES.map((p) => <PrincipleCard key={p.title} {...p} />)}
-        </div>
-      </Section>
+          <Section className="bg-onyx py-[100px] max-768:py-[100px]">
+            <div className="mx-auto -mt-[50px] mb-14 max-w-[680px] text-center">
+              <Eyebrow tone="dark" className="px-3.5 py-1.5 text-[.8125rem] font-bold">Our Principles</Eyebrow>
+              <h2 className="text-heading-1 text-white">The values behind every product</h2>
+            </div>
+            <div className="grid grid-cols-3 gap-7 max-768:grid-cols-1">
+              {PRINCIPLES.map((p) => <PrincipleCard key={p.title} {...p} />)}
+            </div>
+          </Section>
 
-      <TeamSection />
+          <TeamSection />
+        </>
+      )}
 
       <CtaBanner
         title="Transform healthcare with intelligent AI"

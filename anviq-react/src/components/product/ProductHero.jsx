@@ -1,3 +1,5 @@
+import { useIsMobile } from '../../hooks/useIsMobile';
+import MobileProductHero from '../mobile/MobileProductHero';
 import Container from '../ui/Container';
 import Badge from '../ui/Badge';
 import { cn } from '../../lib/cn';
@@ -6,7 +8,7 @@ import { cn } from '../../lib/cn';
  * Dark product hero: text on the left, phone mock on the right (stacks on tablet/phone).
  * Used by Scribe, Rx and Radiologist.
  */
-export default function ProductHero({
+function DesktopProductHero({
   badge,
   title,
   subtitle,
@@ -62,4 +64,10 @@ export default function ProductHero({
       </Container>
     </section>
   );
+}
+
+/** Phones get MobileProductHero; tablets and desktops get the layout above */
+export default function ProductHero(props) {
+  const isMobile = useIsMobile();
+  return isMobile ? <MobileProductHero {...props} /> : <DesktopProductHero {...props} />;
 }

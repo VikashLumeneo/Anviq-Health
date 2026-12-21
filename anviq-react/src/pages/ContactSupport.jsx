@@ -7,8 +7,12 @@ import ResponseTimes from '../components/contact/ResponseTimes';
 import ContactFaq from '../components/contact/ContactFaq';
 import Section from '../components/ui/Section';
 import { CONTACT_HERO, TOPICS } from '../data/contact';
+import { MobileLegalHero } from '../components/legal/mobile/MobileLegalPage';
+import { MobileHelpTopics, MobileResponseTimes } from '../components/contact/mobile/MobileContactParts';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 export default function ContactSupport() {
+  const isMobile = useIsMobile();
   const [topic, setTopic] = useState(TOPICS[0].value);
   const [flashing, setFlashing] = useState(false);
   const formRef = useRef(null);
@@ -28,13 +32,13 @@ export default function ContactSupport() {
 
   return (
     <>
-      <LegalHero {...CONTACT_HERO} />
-      <HelpTopics onPick={pickTopic} />
+      {isMobile ? <MobileLegalHero {...CONTACT_HERO} /> : <LegalHero {...CONTACT_HERO} />}
+      {isMobile ? <MobileHelpTopics onPick={pickTopic} /> : <HelpTopics onPick={pickTopic} />}
       <Section id="csFormSection" containerClassName="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-stretch gap-7 max-1024:grid-cols-1">
         <ContactForm ref={formRef} topic={topic} onTopicChange={setTopic} flashing={flashing} />
         <ContactSidebar />
       </Section>
-      <ResponseTimes />
+      {isMobile ? <MobileResponseTimes /> : <ResponseTimes />}
       <ContactFaq />
     </>
   );

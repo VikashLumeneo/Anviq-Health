@@ -1,3 +1,5 @@
+import { useIsMobile } from '../../hooks/useIsMobile';
+import MobileHowItWorks from '../mobile/MobileHowItWorks';
 import Container from '../ui/Container';
 import { useInView } from '../../hooks/useInView';
 import { cn } from '../../lib/cn';
@@ -40,7 +42,7 @@ function StepCard({ step, index, inView }) {
  * Dark "How ANVIQ … works" section with 3 animated step cards and a progress line.
  * steps: [{ label, title, text, time, timeIcon, visual: (inView) => JSX }]
  */
-export default function HowItWorks({ title, subtitle, steps }) {
+function DesktopHowItWorks({ title, subtitle, steps }) {
   const [ref, inView] = useInView();
 
   return (
@@ -68,4 +70,10 @@ export default function HowItWorks({ title, subtitle, steps }) {
       </Container>
     </section>
   );
+}
+
+/** Phones get MobileHowItWorks; tablets and desktops get the layout above */
+export default function HowItWorks(props) {
+  const isMobile = useIsMobile();
+  return isMobile ? <MobileHowItWorks {...props} /> : <DesktopHowItWorks {...props} />;
 }

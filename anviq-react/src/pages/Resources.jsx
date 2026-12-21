@@ -11,6 +11,9 @@ import NotifyForm from '../components/resources/NotifyForm';
 import { openSignupTab } from '../lib/constants';
 import { CONTENT_TYPES, EXPLORE_LINKS, HERO_CHIPS } from '../data/resources';
 import { cn } from '../lib/cn';
+import { useIsMobile } from '../hooks/useIsMobile';
+import SwipeRow from '../components/mobile/SwipeRow';
+import { MobileHeader, MobileSection } from '../components/mobile/MobileSection';
 
 const ICONS = {
   guide: (
@@ -97,17 +100,9 @@ function Header({ eyebrow, title, children }) {
 
 export default function Resources() {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
-  return (
-    <>
-      <Hero />
-
-      <Section className="bg-surface">
-        <Header eyebrow="What's coming" title="Everything you need to work smarter with AI">
-          Four kinds of content, written for busy clinicians and the teams that support them.
-        </Header>
-        <div className="grid grid-cols-4 gap-[22px] max-1024:grid-cols-2 max-768:grid-cols-1">
-          {CONTENT_TYPES.map((t) => (
+  const contentCards = CONTENT_TYPES.map((t) => (
             <article key={t.title} className={cn(cardFrame, 'flex h-full flex-col p-7 max-768:p-[22px]')}>
               <div className="mb-[18px] grid h-12 w-12 place-items-center rounded-[14px] bg-[linear-gradient(135deg,#141314_0%,#2A2829_100%)] text-white group-hover:bg-[linear-gradient(135deg,var(--color-action-primary)_0%,var(--color-action-primary)_100%)]">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -120,9 +115,31 @@ export default function Resources() {
                 {t.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
               </div>
             </article>
-          ))}
-        </div>
-      </Section>
+          ));
+
+  return (
+    <>
+      <Hero />
+
+      {isMobile ? (
+        <MobileSection className="bg-surface">
+          <MobileHeader
+            eyebrow="What's coming"
+            title="Everything you need to work smarter with AI"
+            text="Four kinds of content, written for busy clinicians and the teams that support them."
+          />
+          <SwipeRow label="Content types">{contentCards}</SwipeRow>
+        </MobileSection>
+      ) : (
+        <Section className="bg-surface">
+          <Header eyebrow="What's coming" title="Everything you need to work smarter with AI">
+            Four kinds of content, written for busy clinicians and the teams that support them.
+          </Header>
+          <div className="grid grid-cols-4 gap-[22px] max-1024:grid-cols-2 max-768:grid-cols-1">
+            {contentCards}
+          </div>
+        </Section>
+      )}
 
       <Section className="pb-0 max-768:pb-0">
         <Header eyebrow="While you wait" title="Explore the ANVIQ platform" />

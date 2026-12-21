@@ -3,13 +3,19 @@ import { RadiologyMock } from '../components/product/mocks';
 import Capabilities from '../components/radiology/Capabilities';
 import SampleReport from '../components/radiology/SampleReport';
 import Modalities from '../components/radiology/Modalities';
+import MobileCardRow from '../components/mobile/MobileCardRow';
+import MobileSampleReport from '../components/radiology/mobile/MobileSampleReport';
+import MobileModalities from '../components/radiology/mobile/MobileModalities';
 import Button from '../components/ui/Button';
+import { useIsMobile } from '../hooks/useIsMobile';
+import { CAPABILITIES } from '../data/radiology';
 import CtaBanner, { CtaButton, CtaSecondaryButton } from '../components/ui/CtaBanner';
 import { useUi } from '../context/UiContext';
 import { useNavigate } from 'react-router-dom';
 
 export default function Radiology() {
   const { openSignup } = useUi();
+  const isMobile = useIsMobile();
   const navigate = useNavigate();
   const requestAccess = () => openSignup('ANVIQ Radiologist');
 
@@ -27,9 +33,19 @@ export default function Radiology() {
         subtitleClassName="max-768:text-[15px] max-768:text-center"
         trustClassName="max-768:gap-3"
       />
-      <Capabilities />
-      <SampleReport />
-      <Modalities />
+      {isMobile ? (
+        <>
+          <MobileCardRow eyebrow="Capabilities" title="The AI second opinion radiologists trust" cards={CAPABILITIES} />
+          <MobileSampleReport />
+          <MobileModalities />
+        </>
+      ) : (
+        <>
+          <Capabilities />
+          <SampleReport />
+          <Modalities />
+        </>
+      )}
       <CtaBanner
         title="Catch more. Report faster. Reduce risk."
         text="Join radiology departments already using ANVIQ for first-pass triage and report assistance."

@@ -1,7 +1,9 @@
+import { useIsMobile } from '../../hooks/useIsMobile';
+import MobilePageHero from '../mobile/MobilePageHero';
 import Container from './Container';
 
 /** Dark, centred page hero with a pulsing eyebrow (Plans, About) */
-export default function PageHero({ eyebrow, title, children, extra }) {
+function DesktopPageHero({ eyebrow, title, children, extra }) {
   return (
     <section className="relative flex items-center justify-center overflow-hidden bg-onyx pb-20 pt-[100px] text-center">
       <Container className="relative z-[1]">
@@ -17,4 +19,10 @@ export default function PageHero({ eyebrow, title, children, extra }) {
       </Container>
     </section>
   );
+}
+
+/** Phones get MobilePageHero; tablets and desktops get the layout above */
+export default function PageHero(props) {
+  const isMobile = useIsMobile();
+  return isMobile ? <MobilePageHero {...props} /> : <DesktopPageHero {...props} />;
 }

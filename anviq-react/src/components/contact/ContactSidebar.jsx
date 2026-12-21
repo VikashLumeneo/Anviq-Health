@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { FormBadge } from './ContactForm';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import { EMAIL_COVERS, NEXT_STEPS, SUPPORT_EMAIL } from '../../data/contact';
 import { cn } from '../../lib/cn';
 
@@ -49,6 +50,7 @@ function NextSteps() {
 
 /** Email address with a "Copy" button that briefly turns into "Copied!" */
 function CopyButton({ text }) {
+  const isMobile = useIsMobile(); // phones: icon only, so the email address gets the room
   const [copied, setCopied] = useState(false);
   const timer = useRef();
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -73,14 +75,15 @@ function CopyButton({ text }) {
     <button
       type="button"
       onClick={copy}
-      aria-label="Copy email address"
+      aria-label={copied ? 'Email address copied' : 'Copy email address'}
       className={cn(
-        'inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] px-3 py-2 text-[.78rem] font-extrabold leading-[1.5] transition-[background,transform] duration-200 hover:-translate-y-px',
+        'inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] px-3 py-2 text-[.78rem] font-extrabold leading-[1.5] transition-[background,transform] duration-200 hover:-translate-y-px',
+        isMobile && 'h-9 w-9 justify-center p-0 text-[.95rem]',
         copied ? 'bg-primary-on-dark text-onyx' : 'bg-onyx text-white',
       )}
     >
       <i className={cn('bi', copied ? 'bi-check2' : 'bi-clipboard')} aria-hidden="true" />
-      <span>{copied ? 'Copied!' : 'Copy'}</span>
+      {!isMobile && <span>{copied ? 'Copied!' : 'Copy'}</span>}
     </button>
   );
 }
