@@ -54,7 +54,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="flex items-center justify-between border-t border-white/10 pt-6 text-[.8125rem] max-768:flex-col max-768:gap-4 max-768:text-center">
-          <span>© 2026 ANVIQ, Inc. All rights reserved.</span>
+          <span>© 2025 ANVIQ, Inc. All rights reserved.</span>
         </div>
       </Container>
     </footer>

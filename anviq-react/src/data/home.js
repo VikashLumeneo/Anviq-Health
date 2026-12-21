@@ -75,6 +75,13 @@ export const PRODUCTS = [
     action: 'request',
   },
   {
+    to: '/receptionist',
+    name: 'ANVIQ Receptionist',
+    text: 'Scan an Aadhaar, ABHA or driving license and the patient is registered and in the OPD queue in under 60 seconds.',
+    features: ['Under 60 s from card scan to queue', 'Zero manual data entry', 'Live HIS/EMR & OPD queue integration', 'Aadhaar, ABHA & driving license'],
+    action: 'trial',
+  },
+  {
     name: 'Patient Portal',
     soon: true,
     text: 'A secure mobile app where patients access their Rx, visit notes, labs, and reminders, built for India.',
