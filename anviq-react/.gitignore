@@ -1,6 +1,8 @@
-# secrets and local data
+# secrets
 .env
-data/
+
+# form submissions saved by the local server (root folder only, NOT src/data)
+/data/
 
 # dependencies and build output
 node_modules/
