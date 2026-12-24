@@ -42,7 +42,7 @@ export const glanceCardClass =
 
 export function GlanceIcon({ icon }) {
   return (
-    <span className="mb-3.5 grid h-11 w-11 place-items-center rounded-btn bg-[linear-gradient(135deg,#141314,#2A2829)] text-[1.2rem] text-white">
+    <span className="mb-3.5 grid h-11 w-11 place-items-center rounded-sm bg-primary-soft text-[1.2rem] text-primary">
       <i className={cn('bi', icon)} aria-hidden="true" />
     </span>
   );

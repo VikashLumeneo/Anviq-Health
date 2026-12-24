@@ -31,7 +31,7 @@ export function Chips({ items }) {
     <div className="mt-3.5 flex flex-wrap gap-2">
       {items.map((c) => (
         <span key={c.text} className="inline-flex items-center gap-2 rounded-btn border border-line bg-surface px-3.5 py-2 text-[.85rem] font-bold text-onyx">
-          <i className={cn('bi', c.icon)} aria-hidden="true" /> {c.text}
+          <i className={cn('bi', c.icon, 'text-primary')} aria-hidden="true" /> {c.text}
         </span>
       ))}
     </div>
@@ -43,7 +43,7 @@ export function Rights({ items }) {
     <div className="mt-3.5 grid grid-cols-4 gap-3 max-1024:grid-cols-2 max-768:grid-cols-1">
       {items.map((r) => (
         <div key={r.title} className="flex flex-col gap-1 rounded-lg border border-line bg-surface p-4">
-          <i className={cn('bi', r.icon, 'mb-1 text-[1.2rem] text-onyx')} aria-hidden="true" />
+          <i className={cn('bi', r.icon, 'mb-1 text-[1.2rem] text-primary')} aria-hidden="true" />
           <strong className="text-[.95rem] text-ink">{r.title}</strong>
           <span className="text-[.82rem] leading-[1.5] text-muted">{r.text}</span>
         </div>

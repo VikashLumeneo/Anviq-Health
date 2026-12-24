@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn';
 
 export default function ResponseTimes() {
   return (
-    <Section className="bg-surface">
+    <Section className="bg-fade">
       <SectionHeader eyebrow="Support Commitment" title="Fast, reliable assistance" />
       <div className="mx-auto grid max-w-[1000px] grid-cols-3 gap-5 max-768:grid-cols-1">
         {RESPONSE_TIMES.map((t) => (

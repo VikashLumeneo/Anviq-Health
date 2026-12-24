@@ -19,7 +19,7 @@ export default function MobileCareJourney() {
   const [open, setOpen] = useState(0);
 
   return (
-    <MobileSection id="journey" className="bg-surface">
+    <MobileSection id="journey" className="bg-fade">
       <MobileHeader
         title="Every step of care, powered by AI"
         text="From first symptom to follow-up, so nothing falls through the cracks."

@@ -32,7 +32,7 @@ function NextSteps() {
             <span
               className={cn(
                 'relative z-[1] grid h-9 w-9 shrink-0 place-items-center rounded-full border-[3px] border-white transition-[transform,background,color] duration-300 group-hover:scale-110 group-hover:text-white',
-                s.hot ? 'bg-primary-soft text-primary-text group-hover:bg-primary' : 'bg-surface text-onyx group-hover:bg-onyx',
+                s.hot ? 'bg-primary-soft text-primary-text group-hover:bg-primary' : 'bg-primary-soft text-primary group-hover:bg-primary',
               )}
             >
               <i className={cn('bi', s.icon)} />
@@ -93,7 +93,7 @@ function DirectEmail() {
     <div className={card}>
       <CardHead icon="bi-envelope-paper" title="Prefer email?" text="Write to us directly, any topic." />
       <div className="flex items-center gap-2.5 rounded-[14px] border border-transparent bg-surface py-1.5 pl-3.5 pr-1.5 transition-[border-color,background] duration-200 hover:border-onyx hover:bg-white">
-        <i className="bi bi-at text-[1.1rem] text-onyx" aria-hidden="true" />
+        <i className="bi bi-at text-[1.1rem] text-primary" aria-hidden="true" />
         <a href={`mailto:${SUPPORT_EMAIL}`} className="min-w-0 flex-1 text-[.92rem] font-extrabold leading-[1.5] text-ink no-underline [overflow-wrap:anywhere]">
           {SUPPORT_EMAIL}
         </a>
@@ -102,7 +102,7 @@ function DirectEmail() {
       <div className="mt-3 flex flex-wrap gap-1.5">
         {EMAIL_COVERS.map((c) => (
           <span key={c.text} className="inline-flex items-center gap-1.5 rounded-btn border border-line bg-surface px-2.5 py-[5px] text-[.75rem] font-bold leading-[1.5] text-muted">
-            <i className={cn('bi', c.icon, 'text-onyx')} /> {c.text}
+            <i className={cn('bi', c.icon, 'text-primary')} /> {c.text}
           </span>
         ))}
       </div>

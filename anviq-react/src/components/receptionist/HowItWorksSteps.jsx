@@ -101,7 +101,7 @@ function Arrow({ empty }) {
 /** "From card scan to queue in 3 steps" – three phone screens (swipeable row on phones) */
 export default function HowItWorksSteps() {
   return (
-    <Section aria-label="How ANVIQ Receptionist works" className="max-768:py-[60px]" containerClassName="max-768:px-4">
+    <Section aria-label="How ANVIQ Receptionist works" className="bg-fade max-768:py-[60px]" containerClassName="max-768:px-4">
       <div className="mx-auto -mt-[50px] mb-14 max-w-[680px] text-center max-768:mb-7 max-768:mt-0">
         <Eyebrow>How It Works</Eyebrow>
         <h2 className="text-heading-1">

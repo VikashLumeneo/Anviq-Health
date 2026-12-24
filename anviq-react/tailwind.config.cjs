@@ -102,6 +102,10 @@ module.exports = {
         fast: '120ms',
         base: '150ms',
       },
+      backgroundImage: {
+        // light sections: white at the top fading into a soft tint of the brand colour
+        fade: 'linear-gradient(180deg, #fff 0%, var(--bg-fade-end) 100%)',
+      },
       keyframes: {
         'cs-sug-in': { from: { opacity: '0', transform: 'translateY(6px)' }, to: { opacity: '1', transform: 'none' } },
         'cs-pop': { from: { opacity: '0', transform: 'scale(.92) translateY(10px)' }, to: { opacity: '1', transform: 'none' } },

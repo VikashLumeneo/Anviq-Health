@@ -48,7 +48,7 @@ export function IntroCard() {
 /** "The bottleneck that slows every OPD, eliminated." */
 export default function WhyReceptionist() {
   return (
-    <Section className="bg-surface max-768:py-[60px]" containerClassName="max-768:px-4">
+    <Section className="bg-fade max-768:py-[60px]" containerClassName="max-768:px-4">
       <div className="mx-auto -mt-[50px] mb-14 max-w-[680px] text-center max-768:mb-7 max-768:mt-0">
         <Eyebrow>Why ANVIQ Receptionist?</Eyebrow>
         <h2 className="text-heading-1">

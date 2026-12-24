@@ -43,7 +43,7 @@ const INTRO_TITLE = 'Your expertise is what the patient came for. Everything els
 
 function Intro() {
   return (
-    <Section>
+    <Section className="bg-fade">
       <div className="grid grid-cols-[1.1fr_.9fr] items-center gap-[60px] max-992:grid-cols-1 max-992:gap-10">
         <div className="max-992:order-2">
           <h2 className="text-heading-1">{INTRO_TITLE}</h2>
@@ -67,7 +67,7 @@ function Intro() {
 /** Phone version: smaller title, compact checklist, graphic below */
 function MobileIntro() {
   return (
-    <MobileSection>
+    <MobileSection className="bg-fade">
       <h2 className="text-[1.6rem] font-extrabold leading-[1.22] text-ink">{INTRO_TITLE}</h2>
       <div className="mt-6 flex flex-col gap-4">
         {RX_POINTS.map((p) => (

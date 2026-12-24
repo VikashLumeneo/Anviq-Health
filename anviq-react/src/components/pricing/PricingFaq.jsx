@@ -16,7 +16,7 @@ function FaqCard({ q, a }) {
 
 export default function PricingFaq() {
   return (
-    <Section className="bg-surface" containerClassName="max-w-[800px]">
+    <Section className="bg-fade" containerClassName="max-w-[800px]">
       <SectionHeader eyebrow="FAQ" title="Common questions" />
       <div className="flex flex-col gap-4">
         {FAQS.map((f) => <FaqCard key={f.q} {...f} />)}

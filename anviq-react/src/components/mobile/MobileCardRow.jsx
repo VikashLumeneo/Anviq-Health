@@ -3,7 +3,7 @@ import { MobileHeader, MobileSection } from './MobileSection';
 import InfoCard from '../ui/InfoCard';
 
 /** Section with a title and InfoCards that swipe sideways (phone version of a 3-column card grid) */
-export default function MobileCardRow({ eyebrow, title, text, cards, className }) {
+export default function MobileCardRow({ eyebrow, title, text, cards, className = 'bg-fade' }) {
   return (
     <MobileSection className={className}>
       <MobileHeader eyebrow={eyebrow} title={title} text={text} />

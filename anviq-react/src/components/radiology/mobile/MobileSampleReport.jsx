@@ -9,7 +9,7 @@ export default function MobileSampleReport() {
   const [organsOpen, setOrgansOpen] = useState(false);
 
   return (
-    <MobileSection className="bg-surface">
+    <MobileSection className="bg-fade">
       <MobileHeader
         eyebrow="Sample Output"
         title="See what the AI generates"

@@ -28,6 +28,7 @@ body[data-product] {
   --color-action-primary-text: color-mix(in srgb, var(--color-action-primary) 82%, #000); /* AA on white */
   --color-on-dark-accent: color-mix(in srgb, var(--color-action-primary) 55%, #fff); /* accent on Onyx */
   --bg-surface-2: color-mix(in srgb, var(--color-action-primary) 6%, #fff);
+  --bg-fade-end: color-mix(in srgb, var(--color-action-primary) 10%, #fff); /* bottom of the white→tint fade on light sections (bg-fade) */
 
   --color-accent-secondary-soft: color-mix(in srgb, var(--color-accent-secondary) 14%, #fff);
   --color-accent-secondary-text: color-mix(in srgb, var(--color-accent-secondary) 72%, #000); /* AA on white */

@@ -9,7 +9,7 @@ export default function CardGridSection({ title, cards, titleClassName }) {
   const isMobile = useIsMobile();
   if (isMobile) return <MobileCardRow title={title} cards={cards} />;
   return (
-    <Section>
+    <Section className="bg-fade">
       <SectionHeader title={title} titleClassName={titleClassName} />
       <div className="grid grid-cols-3 gap-7 max-768:grid-cols-1">
         {cards.map((c) => <InfoCard key={c.title} {...c} />)}

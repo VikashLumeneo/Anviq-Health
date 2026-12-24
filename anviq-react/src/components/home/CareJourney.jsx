@@ -20,7 +20,7 @@ function RxCard({ title, text, tags }) {
 
 export default function CareJourney() {
   return (
-    <Section id="journey" className="relative bg-surface">
+    <Section id="journey" className="relative bg-fade">
       <SectionHeader title="Every step of care, powered by AI">
         ANVIQ connects every moment in the patient journey, from first symptom to follow-up, so nothing falls
         through the cracks.

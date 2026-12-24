@@ -5,7 +5,7 @@ import { BENEFITS } from '../../../data/receptionist';
 /** "Why ANVIQ Receptionist" on phones: short intro, the 6 benefits swipe sideways */
 export default function MobileWhyReceptionist() {
   return (
-    <MobileSection className="bg-surface">
+    <MobileSection className="bg-fade">
       <MobileHeader
         eyebrow="Why ANVIQ Receptionist?"
         title={<>The bottleneck that slows every OPD, <span className="text-primary">eliminated.</span></>}

@@ -43,7 +43,7 @@ export default function MobileLegalPage({ content }) {
     <>
       <MobileLegalHero {...content.hero} />
 
-      <MobileSection className="bg-surface py-8">
+      <MobileSection className="bg-fade py-8">
         <SwipeRow label="At a glance">
           {content.glance.map((g) => <GlanceCard key={g.title} {...g} />)}
         </SwipeRow>

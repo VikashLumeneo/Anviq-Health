@@ -122,7 +122,7 @@ export default function Resources() {
       <Hero />
 
       {isMobile ? (
-        <MobileSection className="bg-surface">
+        <MobileSection className="bg-fade">
           <MobileHeader
             eyebrow="What's coming"
             title="Everything you need to work smarter with AI"
@@ -131,7 +131,7 @@ export default function Resources() {
           <SwipeRow label="Content types">{contentCards}</SwipeRow>
         </MobileSection>
       ) : (
-        <Section className="bg-surface">
+        <Section className="bg-fade">
           <Header eyebrow="What's coming" title="Everything you need to work smarter with AI">
             Four kinds of content, written for busy clinicians and the teams that support them.
           </Header>

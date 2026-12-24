@@ -16,9 +16,9 @@ const inputClass =
 export const FormBadge = ({ icon, small, alert }) => (
   <span
     className={cn(
-      'grid shrink-0 place-items-center text-white',
+      'grid shrink-0 place-items-center',
       small ? 'h-10 w-10 rounded-btn text-[1.05rem]' : 'h-12 w-12 rounded-[14px] text-[1.3rem]',
-      alert ? 'bg-primary' : 'bg-[linear-gradient(135deg,#141314,#2A2829)]',
+      alert ? 'bg-primary text-white' : 'bg-primary-soft text-primary',
     )}
   >
     <i className={cn('bi', icon)} aria-hidden="true" />

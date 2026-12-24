@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn';
 /** "See what the AI generates" – example radiology report card */
 export default function SampleReport() {
   return (
-    <section className="bg-surface py-[120px]">
+    <section className="bg-fade py-[120px]">
       <Container className="max-768:px-[18px] max-480:px-[18px]">
         <div className="mx-auto -mt-[70px] mb-[60px] max-w-[760px] text-center">
           <div className="inline-flex items-center justify-center rounded-btn bg-primary-soft px-[18px] py-2 text-[14px] font-semibold text-primary">Sample Output</div>
