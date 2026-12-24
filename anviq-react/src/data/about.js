@@ -24,7 +24,7 @@ export const TEAM = [
   { name: 'Abhishek Mishra', role: 'MTS', photo: 'Abhishek Kumar Mishra.jpeg', crop: { w: 100.0, h: 102.6, l: 0.0, t: 0.0 }, linkedin: 'https://www.linkedin.com/in/abhishek-mishra-326901221' },
   { name: 'Nikhil Kumar Tomar', role: 'MTS', photo: 'nikhil_kumar_tomar.jpg', crop: { w: 101.6, h: 100.0, l: 0.0, t: 0.0 }, linkedin: 'https://www.linkedin.com/in/nktomar/' },
   { name: 'Piyush Sharma', role: 'MTS', photo: 'piyush_sharma_lumeneo.png', crop: { w: 129.2, h: 100.0, l: -13.2, t: 0.0 }, linkedin: 'https://www.linkedin.com/in/piyush-sharma-079590280/' },
-  { name: 'Rishabh Pundir', role: 'MTS', photo: 'Rishabh_Pundir.jpg', crop: { w: 104.0, h: 100.0, l: 0.0, t: 0.0 }, linkedin: 'https://www.linkedin.com/in/rishabhpundir/' },
+  { name: 'Rishabh Pundir', role: 'MTS', photo: 'Rishabh_Pundir.jpeg', crop: { w: 104.0, h: 100.0, l: 0.0, t: 0.0 }, linkedin: 'https://www.linkedin.com/in/rishabhpundir/' },
   { name: 'Vikash Singh', role: 'MTS', photo: 'Vikash.jpeg', crop: { w: 100.0, h: 115.6, l: 0.0, t: -13.4 }, linkedin: 'https://www.linkedin.com/in/vikash-singh-492241230' },
   { name: 'Khushi J.', alt: 'Khushi Jain', role: 'PD', photo: 'Khushi.jpeg', crop: { w: 135.2, h: 104.0, l: -22.9, t: -4.0 }, linkedin: 'https://www.linkedin.com/in/khushi-userinteractiondesign/' },
   { name: 'Meenaga Sateesh', role: 'GTM Lead', photo: 'Meenaga Sateesh.png', crop: { w: 111.8, h: 110.6, l: -7.2, t: -8.1 }, linkedin: 'https://www.linkedin.com/in/meenaga-sateesh-67a352226/' },
