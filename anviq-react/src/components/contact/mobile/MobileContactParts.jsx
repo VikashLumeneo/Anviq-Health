@@ -32,13 +32,13 @@ export function MobileHelpTopics({ onPick }) {
 /** Response times on phones: the three targets side by side */
 export function MobileResponseTimes() {
   return (
-    <MobileSection className="bg-fade">
-      <MobileHeader eyebrow="Support Commitment" title="Fast, reliable assistance" />
+    <MobileSection className="bg-onyx">
+      <MobileHeader dark eyebrow="Support Commitment" title="Fast, reliable assistance" />
       <div className="grid grid-cols-3 gap-2.5">
         {RESPONSE_TIMES.map((t) => (
-          <div key={t.title} className="rounded-md border border-line bg-white px-2 py-4 text-center">
-            <span className={cn('block text-[1.35rem] font-black leading-[1.2] tracking-[-.02em]', t.hot ? 'text-primary' : 'text-onyx')}>{t.big}</span>
-            <span className="mt-1.5 block text-[.75rem] font-extrabold leading-[1.3] text-ink">{t.title}</span>
+          <div key={t.title} className="rounded-md border border-white/[.14] bg-white/[.06] px-2 py-4 text-center">
+            <span className={cn('block text-[1.35rem] font-black leading-[1.2] tracking-[-.02em]', t.hot ? 'text-primary' : 'text-white')}>{t.big}</span>
+            <span className="mt-1.5 block text-[.75rem] font-extrabold leading-[1.3] text-white/80">{t.title}</span>
           </div>
         ))}
       </div>
